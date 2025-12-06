@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="form-container">
     <?php if ($erro): ?>
-        <div class="alert alert-danger"><? php echo $erro; ?></div>
+        <div class="alert alert-danger"><?php echo $erro; ?></div>
     <?php endif; ?>
 
     <form method="POST">

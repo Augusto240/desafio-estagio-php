@@ -1,5 +1,5 @@
-<? php
-require_once __DIR__ . '/../../classes/Associado. php';
+<?php
+require_once __DIR__ . '/../../classes/Associado.php';
 
 $associado = new Associado();
 $associados = $associado->listar();
@@ -9,7 +9,7 @@ $associados = $associado->listar();
 
 <a href="index.php?page=associados_criar" class="btn btn-success">Novo Associado</a>
 
-<? php if (isset($_GET['msg'])): ?>
+<?php if (isset($_GET['msg'])): ?>
     <div class="alert alert-success" style="margin-top: 20px;">
         <?php 
         $msgs = [
@@ -43,11 +43,11 @@ $associados = $associado->listar();
                     <td><?php echo htmlspecialchars($a['nome']); ?></td>
                     <td><?php echo htmlspecialchars($a['email']); ?></td>
                     <td><?php echo htmlspecialchars($a['cpf']); ?></td>
-                    <td><? php echo date('d/m/Y', strtotime($a['data_filiacao'])); ?></td>
+                    <td><?php echo date('d/m/Y', strtotime($a['data_filiacao'])); ?></td>
                     <td class="actions">
                         <a href="index.php?page=pagamentos_checkout&id=<?php echo $a['id']; ?>" class="btn btn-warning">Cobranças</a>
-                        <a href="index.php?page=associados_editar&id=<? php echo $a['id']; ?>" class="btn btn-primary">Editar</a>
-                        <a href="index.php?page=associados_deletar&id=<? php echo $a['id']; ?>" class="btn btn-danger">Excluir</a>
+                        <a href="index.php?page=associados_editar&id=<?php echo $a['id']; ?>" class="btn btn-primary">Editar</a>
+                        <a href="index.php?page=associados_deletar&id=<?php echo $a['id']; ?>" class="btn btn-danger">Excluir</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

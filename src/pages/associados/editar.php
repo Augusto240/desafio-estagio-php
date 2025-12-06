@@ -34,9 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <h2>Editar Associado</h2>
 
 <div class="form-container">
-    <? php if ($erro): ?>
+    <?php if ($erro): ?>
         <div class="alert alert-danger"><?php echo $erro; ?></div>
-    <? php endif; ?>
+    <?php endif; ?>
 
     <form method="POST">
         <div class="form-group">
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="form-group">
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" required
-                   value="<? php echo htmlspecialchars($dados['email']); ?>">
+                   value="<?php echo htmlspecialchars($dados['email']); ?>">
         </div>
 
         <div class="form-group">

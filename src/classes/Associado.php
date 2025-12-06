@@ -15,7 +15,14 @@ class Associado {
         $sql = "INSERT INTO {$this->table} (nome, email, cpf, data_filiacao) VALUES (?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ssss", $nome, $email, $cpf, $data_filiacao);
-        return $stmt->execute();
+        if (!$stmt->execute()) {
+            // 1062 = duplicate key (email ou cpf únicos)
+            if ($stmt->errno === 1062) {
+                return false;
+            }
+            throw new Exception('Erro ao criar associado: ' . $stmt->error);
+        }
+        return true;
     }
 
     public function listar() {
@@ -37,7 +44,13 @@ class Associado {
         $sql = "UPDATE {$this->table} SET nome = ?, email = ?, cpf = ?, data_filiacao = ? WHERE id = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ssssi", $nome, $email, $cpf, $data_filiacao, $id);
-        return $stmt->execute();
+        if (!$stmt->execute()) {
+            if ($stmt->errno === 1062) {
+                return false;
+            }
+            throw new Exception('Erro ao atualizar associado: ' . $stmt->error);
+        }
+        return true;
     }
 
     public function deletar($id) {

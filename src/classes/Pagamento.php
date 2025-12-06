@@ -15,12 +15,12 @@ class Pagamento {
         $ano_atual = date('Y');
         
         $sql = "SELECT a.*, 
-                COALESCE(p. pago, 0) as pago,
-                p.id as pagamento_id
-                FROM anuidades a
-                LEFT JOIN pagamentos p ON p. anuidade_id = a.id AND p.associado_id = ? 
-                WHERE a. ano >= ?  AND a.ano <= ?
-                ORDER BY a.ano";
+            COALESCE(p.pago, 0) as pago,
+            p.id as pagamento_id
+            FROM anuidades a
+            LEFT JOIN pagamentos p ON p.anuidade_id = a.id AND p.associado_id = ? 
+            WHERE a.ano >= ?  AND a.ano <= ?
+            ORDER BY a.ano";
         
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("iii", $associado_id, $ano_filiacao, $ano_atual);
@@ -53,7 +53,7 @@ class Pagamento {
                 CASE 
                     WHEN EXISTS (
                         SELECT 1 FROM anuidades an
-                        LEFT JOIN pagamentos p ON p.anuidade_id = an. id AND p.associado_id = a.id
+                        LEFT JOIN pagamentos p ON p.anuidade_id = an.id AND p.associado_id = a.id
                         WHERE an.ano >= YEAR(a.data_filiacao) 
                         AND an.ano <= ? 
                         AND (p.pago IS NULL OR p.pago = 0)
@@ -75,7 +75,7 @@ class Pagamento {
         
         $sql = "SELECT SUM(a.valor) as total
                 FROM anuidades a
-                LEFT JOIN pagamentos p ON p.anuidade_id = a.id AND p. associado_id = ?
+                LEFT JOIN pagamentos p ON p.anuidade_id = a.id AND p.associado_id = ?
                 WHERE a.ano >= ? AND a.ano <= ? 
                 AND (p.pago IS NULL OR p.pago = 0)";
         

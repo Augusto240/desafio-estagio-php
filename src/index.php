@@ -1,4 +1,5 @@
 <?php
+ob_start(); // buffer output so header() can be used in included pages
 
 $page = isset($_GET['page']) ? $_GET['page'] : 'home';
 
@@ -27,19 +28,19 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'home';
     </header>
 
     <main class="container">
-        <? php
+        <?php
         switch ($page) {
             case 'associados':
-                include 'pages/associados/listar. php';
+                include 'pages/associados/listar.php';
                 break;
             case 'associados_criar':
                 include 'pages/associados/criar.php';
                 break;
             case 'associados_editar':
-                include 'pages/associados/editar. php';
+                include 'pages/associados/editar.php';
                 break;
             case 'associados_deletar':
-                include 'pages/associados/deletar. php';
+                include 'pages/associados/deletar.php';
                 break;
             case 'anuidades':
                 include 'pages/anuidades/listar.php';
@@ -54,16 +55,16 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'home';
                 include 'pages/anuidades/deletar.php';
                 break;
             case 'pagamentos':
-                include 'pages/pagamentos/listar. php';
+                include 'pages/pagamentos/listar.php';
                 break;
             case 'pagamentos_checkout':
                 include 'pages/pagamentos/checkout.php';
                 break;
             case 'pagamentos_pagar':
-                include 'pages/pagamentos/pagar. php';
+                include 'pages/pagamentos/pagar.php';
                 break;
             default:
-                include 'pages/home. php';
+                include 'pages/home.php';
                 break;
         }
         ?>
@@ -76,3 +77,4 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'home';
     </footer>
 </body>
 </html>
+<?php ob_end_flush(); ?>

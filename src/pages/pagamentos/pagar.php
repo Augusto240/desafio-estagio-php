@@ -1,4 +1,4 @@
-<? php
+<?php
 require_once __DIR__ . '/../../classes/Associado.php';
 require_once __DIR__ . '/../../classes/Anuidade.php';
 require_once __DIR__ . '/../../classes/Pagamento.php';
@@ -13,7 +13,7 @@ $anuidadeObj = new Anuidade();
 $anuidade = $anuidadeObj->buscarPorId($anuidade_id);
 
 if (!$associado || !$anuidade) {
-    header('Location: index. php?page=pagamentos');
+    header('Location: index.php?page=pagamentos');
     exit;
 }
 
@@ -33,12 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h3>Detalhes do Pagamento</h3>
         <p><strong>Associado:</strong> <?php echo htmlspecialchars($associado['nome']); ?></p>
         <p><strong>Anuidade:</strong> <?php echo $anuidade['ano']; ?></p>
-        <p><strong>Valor:</strong> R$ <?php echo number_format($anuidade['valor'], 2, ',', '. '); ?></p>
+        <p><strong>Valor:</strong> R$ <?php echo number_format($anuidade['valor'], 2, ',', '.'); ?></p>
     </div>
 
     <form method="POST" style="margin-top: 20px;">
         <p style="margin-bottom: 20px;">Confirma o pagamento desta anuidade? </p>
         <button type="submit" class="btn btn-success">Confirmar Pagamento</button>
-        <a href="index.php? page=pagamentos_checkout&id=<?php echo $associado_id; ? >" class="btn btn-danger">Cancelar</a>
+        <a href="index.php?page=pagamentos_checkout&id=<?php echo $associado_id; ?>" class="btn btn-danger">Cancelar</a>
     </form>
 </div>

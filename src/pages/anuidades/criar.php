@@ -4,10 +4,10 @@ require_once __DIR__ .  '/../../classes/Anuidade.php';
 $erro = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $ano = $_POST['ano'] ??  '';
+    $ano = $_POST['ano'] ?? '';
     $valor = $_POST['valor'] ?? '';
 
-    $valor = str_replace(',', '. ', $valor);
+    $valor = str_replace(',', '.', $valor);
 
     if (empty($ano) || empty($valor)) {
         $erro = 'Todos os campos são obrigatórios!';
@@ -26,9 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <h2>Nova Anuidade</h2>
 
 <div class="form-container">
-    <? php if ($erro): ?>
+    <?php if ($erro): ?>
         <div class="alert alert-danger"><?php echo $erro; ?></div>
-    <? php endif; ?>
+    <?php endif; ?>
 
     <form method="POST">
         <div class="form-group">

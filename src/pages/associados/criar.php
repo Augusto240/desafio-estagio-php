@@ -13,11 +13,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erro = 'Todos os campos são obrigatórios!';
     } else {
         $associado = new Associado();
-        if ($associado->criar($nome, $email, $cpf, $data_filiacao)) {
-            header('Location: index.php?page=associados&msg=criado');
-            exit;
-        } else {
-            $erro = 'Erro ao cadastrar.  Verifique se o CPF ou e-mail já existe.';
+        try {
+            if ($associado->criar($nome, $email, $cpf, $data_filiacao)) {
+                header('Location: index.php?page=associados&msg=criado');
+                exit;
+            }
+            $erro = 'Erro ao cadastrar. Verifique se o CPF ou e-mail já existe.';
+        } catch (Exception $e) {
+            $erro = 'Erro ao cadastrar: ' . htmlspecialchars($e->getMessage());
         }
     }
 }
@@ -26,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <h2>Novo Associado</h2>
 
 <div class="form-container">
-    <? php if ($erro): ?>
+    <?php if ($erro): ?>
         <div class="alert alert-danger"><?php echo $erro; ?></div>
     <?php endif; ?>
 
