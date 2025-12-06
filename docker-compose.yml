@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  php:
+    build: . 
+    container_name: php_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: associacao_db
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: dev_senha123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./meu_database. sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  mysql_data:
